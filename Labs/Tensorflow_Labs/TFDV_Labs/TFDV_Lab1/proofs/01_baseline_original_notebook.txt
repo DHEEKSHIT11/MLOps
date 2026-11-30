@@ -1,0 +1,19 @@
+# Baseline: original TFDV_Lab1.ipynb run unchanged
+# Environment: Python 3.11.17, TFDV 1.21.0, TensorFlow 2.21.0, pandas 2.3.3 (macOS arm64)
+# Command: jupyter nbconvert --execute --allow-errors TFDV_Lab1.ipynb
+
+## Cells that raised errors
+cell 11: AttributeError: 'DataFrame' object has no attribute 'append'
+  -> util.add_extra_rows() uses DataFrame.append, removed in pandas 2.0, so the bad rows are never added.
+
+## Anomaly checks (should find the bad rows)
+cell 30:
+No anomalies found.
+cell 39:
+No anomalies found.
+
+## Row index leaking into the schema as a feature
+cell 20 inferred schema contains __index_level_0__: True
+
+## slice_sample.csv header written by cell 46 (first column has no name = the row index)
+,age,workclass,fnlwgt,education,education-num,marital-status

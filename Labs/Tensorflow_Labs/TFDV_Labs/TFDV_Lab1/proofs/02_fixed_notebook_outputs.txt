@@ -1,0 +1,41 @@
+# Fixed TFDV_Lab1.ipynb, run top to bottom
+# Command: jupyter nbconvert --execute --inplace TFDV_Lab1.ipynb
+# Code cells: 34, executed: 34, errors: 0
+
+########## Original exercise (now working) ##########
+
+-- cell 30: anomalies in eval data (empty in the baseline)
+       Feature name Anomaly short description                                         Anomaly long description                      Anomaly types
+             'race'  Unexpected string values    Examples contain values missing from the schema: Asian (<1%). ENUM_TYPE_UNEXPECTED_STRING_VALUES
+   'native-country'  Unexpected string values Examples contain values missing from the schema: Mongolia (<1%). ENUM_TYPE_UNEXPECTED_STRING_VALUES
+       'occupation'  Unexpected string values    Examples contain values missing from the schema: gamer (<1%). ENUM_TYPE_UNEXPECTED_STRING_VALUES
+
+-- cell 39: after revising the schema
+   No anomalies found.
+
+########## My additions ##########
+
+-- cell 62: 1. stricter schema + my bad rows
+   Anomalies in clean eval data: 0
+       Feature name Anomaly short description                                        Anomaly long description                      Anomaly types
+   'hours-per-week'       Out-of-range values                                  Unexpectedly large value: 168.                   INT_TYPE_BIG_INT
+              'sex'  Unexpected string values       Examples contain values missing from the schema: M (<1%). ENUM_TYPE_UNEXPECTED_STRING_VALUES
+     'capital-gain'       Out-of-range values                                Unexpectedly small value: -5000.                 INT_TYPE_SMALL_INT
+            'label'  Unexpected string values Examples contain values missing from the schema: unknown (<1%). ENUM_TYPE_UNEXPECTED_STRING_VALUES
+
+-- cell 65: 2. serving environment
+   Without environments:
+   Feature name Anomaly short description     Anomaly long description         Anomaly types
+        'label'            Column dropped Column is completely missing SCHEMA_MISSING_COLUMN
+   With the SERVING environment:
+   No anomalies found.
+
+-- cell 67: 3. skew detection
+   Drift train -> eval: 0 anomalies
+   Mean age  train: 38.6  shifted: 45.9
+   Feature name                         Anomaly short description                                                                                                                                                          Anomaly long description           Anomaly types
+    'workclass' High Linfty distance between training and serving The Linfty distance between training and serving is 0.240817 (up to six significant digits), above the threshold 0.05. The feature value with maximum difference is: Self-emp-inc COMPARATOR_L_INFTY_HIGH
+
+-- cell 70: 4. income slices
+   [Facets chart: open the notebook to view it]
+

@@ -1,0 +1,6 @@
+# Versions this lab was tested with (Python 3.11, macOS arm64)
+tensorflow-data-validation[visualization]==1.21.0
+tensorflow==2.21.0
+pandas==2.3.3
+scikit-learn==1.9.1
+jupyter==1.1.1
