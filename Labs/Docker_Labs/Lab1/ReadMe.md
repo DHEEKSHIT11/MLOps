@@ -36,7 +36,7 @@ I also made the number of trees configurable with `-e N_ESTIMATORS=...`, and add
 | File | Shows |
 |---|---|
 | [01_baseline_original.txt](proofs/01_baseline_original.txt) | Original: model only inside the stopped container, 2.06 GB image, no accuracy |
-| [02_docker_build.log](proofs/02_docker_build.log) | Build log of my image |
+| [02_docker_build.txt](proofs/02_docker_build.txt) | Build log of my image |
 | [03_run_with_volume.txt](proofs/03_run_with_volume.txt) | Training (100% test accuracy), model files on the host, `predict.py`, and `N_ESTIMATORS=5` (96.7%) |
 | [04_image_size.txt](proofs/04_image_size.txt) | Image and `.tar` sizes before/after, and a rebuild where every step is cached |
 
