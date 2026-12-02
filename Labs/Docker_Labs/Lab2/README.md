@@ -83,14 +83,14 @@ Everything below was run on an Apple Silicon Mac (Docker 29.5 via Colima, linux/
 
 | # | File | Shows |
 |---|---|---|
-| 1 | [01_docker_build.log](proofs/01_docker_build.log) | Full multi-stage build, including training output (`Test accuracy: 0.9333`) |
+| 1 | [01_docker_build.txt](proofs/01_docker_build.txt) | Full multi-stage build, including training output (`Test accuracy: 0.9333`) |
 | 2 | [02_container_running.txt](proofs/02_container_running.txt) | `docker ps` showing `(healthy)`, `/health` output, container running as `uid=1000(appuser)` |
 | 3 | [03_smoke_test_dockerfile.txt](proofs/03_smoke_test_dockerfile.txt) | 13/13 smoke tests pass against the dockerfile image |
 | 4 | [04_before_vs_after.txt](proofs/04_before_vs_after.txt) | Original vs fixed: port bug, 2/6 vs 6/6 predictions, 4.15 GB vs 1.84 GB |
 | 5 | [05_ui_prediction_setosa.png](proofs/05_ui_prediction_setosa.png) | Web UI predicting Setosa (99.4%) |
 | 6 | [06_ui_prediction_virginica.png](proofs/06_ui_prediction_virginica.png) | Web UI predicting Virginica (97.9%) |
 | 7 | [07_rebuild_layer_cache.txt](proofs/07_rebuild_layer_cache.txt) | Rebuild with every step taken from the cache |
-| 8 | [08_compose_up.log](proofs/08_compose_up.log) | `docker compose up` output |
+| 8 | [08_compose_up.txt](proofs/08_compose_up.txt) | `docker compose up` output |
 | 9 | [09_compose_running.txt](proofs/09_compose_running.txt) | Trainer exited 0, server healthy, model files in the shared volume |
 | 10 | [10_smoke_test_compose.txt](proofs/10_smoke_test_compose.txt) | 13/13 smoke tests pass against the compose stack |
 

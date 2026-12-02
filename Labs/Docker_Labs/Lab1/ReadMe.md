@@ -40,6 +40,24 @@ I also made the number of trees configurable with `-e N_ESTIMATORS=...`, and add
 | [03_run_with_volume.txt](proofs/03_run_with_volume.txt) | Training (100% test accuracy), model files on the host, `predict.py`, and `N_ESTIMATORS=5` (96.7%) |
 | [04_image_size.txt](proofs/04_image_size.txt) | Image and `.tar` sizes before/after, and a rebuild where every step is cached |
 
+## Note: Why the GitHub Actions Run Failed
+
+When I pushed this lab, the GitHub Actions checks on the commit failed. The failure was not caused by Docker Lab 1. This lab does not have a workflow of its own. The checks that failed belong to my earlier GitHub Lab 1 and Lab 2, because their workflows run on every push to the repo:
+
+- Testing Github Lab1 with Pytest
+- Testing Github Lab1 Python Unittests
+- Model Retraining on Push to Main - Github Lab 2
+
+All three stopped at the "Set up Python" step, before any code ran, with this error:
+
+```
+The version '3.8' with architecture 'x64' was not found for Ubuntu 26.04.
+```
+
+The workflows run on `ubuntu-latest`. Around November 18, 2026, GitHub changed `ubuntu-latest` to Ubuntu 26.04, which does not have Python 3.8 or 3.9. The same workflows passed before that change.
+
+To fix it, I changed `python-version` from 3.8 and 3.9 to 3.11 in four files in `.github/workflows/`: `github_lab1_pytest_action.yml`, `github_lab2_unittest_action.yml`, `github_lab2_model_calibration_on_push.yml` and `github_lab2_model_calibration.yml`. I did not change any lab code. Before pushing, I ran the same steps with Python 3.11 on my machine. GitHub Lab 1's tests passed (11 pytest tests and 8 unittest tests), and GitHub Lab 2's training and evaluation finished without errors.
+
 ## Reflection
 
 The main thing I learned is that a container's files disappear with it. The original lab printed "The model training was successful", but the model was stuck inside a stopped container, and a new container from the same image didn't have it. Using a volume connects a folder on my machine to the container, so the output survives. That's important for ML, where the trained model is the whole point.

@@ -1,0 +1,770 @@
+DEPRECATED: The legacy builder is deprecated and will be removed in a future release.
+            Install the buildx component to build images with BuildKit:
+            https://docs.docker.com/go/buildx/
+
+Sending build context to Docker daemon  142.8kB
+Step 1/21 : FROM python:3.10-slim AS model_training
+3.10-slim: Pulling from library/python
+79f4d98c31c2: Pulling fs layer
+bbeda6b4abb7: Pulling fs layer
+e438e1ba382f: Pulling fs layer
+11ac7ae14ecd: Pulling fs layer
+e438e1ba382f: Download complete
+79f4d98c31c2: Download complete
+526728481e11: Download complete
+11ac7ae14ecd: Download complete
+bbeda6b4abb7: Download complete
+cc75c54b9450: Download complete
+79f4d98c31c2: Pull complete
+bbeda6b4abb7: Pull complete
+e438e1ba382f: Pull complete
+11ac7ae14ecd: Pull complete
+Digest: sha256:6ff506466f8b1e981719b468cc0023b8ef000b983cdec0eafe119d01f379e31d
+Status: Downloaded newer image for python:3.10-slim
+ ---> 6ff506466f8b
+Step 2/21 : ENV PIP_NO_CACHE_DIR=1     PIP_DISABLE_PIP_VERSION_CHECK=1
+ ---> Running in c9da82962050
+ ---> Removed intermediate container c9da82962050
+ ---> 585efe8486e3
+Step 3/21 : WORKDIR /app
+ ---> Running in fb3989e7f009
+ ---> Removed intermediate container fb3989e7f009
+ ---> d21b76c1aebc
+Step 4/21 : COPY requirements.txt requirements-serving.txt /app/
+ ---> a50735308f11
+Step 5/21 : RUN pip install -r requirements.txt
+ ---> Running in 84f9e13847a6
+Collecting tensorflow==2.15.0
+  Downloading tensorflow-2.15.0-cp310-cp310-manylinux_2_17_aarch64.manylinux2014_aarch64.whl (2.2 kB)
+Collecting keras==2.15.0
+  Downloading keras-2.15.0-py3-none-any.whl (1.7 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.7/1.7 MB 3.2 MB/s eta 0:00:00
+Collecting numpy==1.26.4
+  Downloading numpy-1.26.4-cp310-cp310-manylinux_2_17_aarch64.manylinux2014_aarch64.whl (14.2 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 14.2/14.2 MB 37.6 MB/s eta 0:00:00
+Collecting Flask==3.1.3
+  Downloading flask-3.1.3-py3-none-any.whl (103 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 103.4/103.4 kB 376.8 MB/s eta 0:00:00
+Collecting gunicorn==23.0.0
+  Downloading gunicorn-23.0.0-py3-none-any.whl (85 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 85.0/85.0 kB 103.2 MB/s eta 0:00:00
+Collecting scikit-learn==1.7.2
+  Downloading scikit_learn-1.7.2-cp310-cp310-manylinux_2_27_aarch64.manylinux_2_28_aarch64.whl (9.5 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 9.5/9.5 MB 41.9 MB/s eta 0:00:00
+Collecting tensorflow-cpu-aws==2.15.0
+  Downloading tensorflow_cpu_aws-2.15.0-cp310-cp310-manylinux_2_17_aarch64.manylinux2014_aarch64.whl (211.8 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 211.8/211.8 MB 22.7 MB/s eta 0:00:00
+Collecting werkzeug>=3.1.0
+  Downloading werkzeug-3.1.9-py3-none-any.whl (228 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 228.7/228.7 kB 66.6 MB/s eta 0:00:00
+Collecting blinker>=1.9.0
+  Downloading blinker-1.9.0-py3-none-any.whl (8.5 kB)
+Collecting jinja2>=3.1.2
+  Downloading jinja2-3.1.6-py3-none-any.whl (134 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 134.9/134.9 kB 236.2 MB/s eta 0:00:00
+Collecting itsdangerous>=2.2.0
+  Downloading itsdangerous-2.2.0-py3-none-any.whl (16 kB)
+Collecting click>=8.1.3
+  Downloading click-8.5.1-py3-none-any.whl (126 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 126.2/126.2 kB 215.5 MB/s eta 0:00:00
+Collecting markupsafe>=2.1.1
+  Downloading markupsafe-3.0.4-cp310-cp310-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl (22 kB)
+Requirement already satisfied: packaging in /usr/local/lib/python3.10/site-packages (from gunicorn==23.0.0->-r requirements-serving.txt (line 5)) (26.3)
+Collecting joblib>=1.2.0
+  Downloading joblib-1.6.0-py3-none-any.whl (306 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 306.1/306.1 kB 44.9 MB/s eta 0:00:00
+Collecting scipy>=1.8.0
+  Downloading scipy-1.15.3-cp310-cp310-manylinux_2_17_aarch64.manylinux2014_aarch64.whl (35.5 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 35.5/35.5 MB 23.0 MB/s eta 0:00:00
+Collecting threadpoolctl>=3.1.0
+  Downloading threadpoolctl-3.8.0-py3-none-any.whl (32 kB)
+Collecting absl-py>=1.0.0
+  Downloading absl_py-2.5.1-py3-none-any.whl (137 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 137.7/137.7 kB 145.4 MB/s eta 0:00:00
+Collecting ml-dtypes~=0.2.0
+  Downloading ml_dtypes-0.2.0-cp310-cp310-manylinux_2_17_aarch64.manylinux2014_aarch64.whl (1.0 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.0/1.0 MB 128.7 MB/s eta 0:00:00
+Collecting tensorflow-estimator<2.16,>=2.15.0
+  Downloading tensorflow_estimator-2.15.0-py2.py3-none-any.whl (441 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 442.0/442.0 kB 59.3 MB/s eta 0:00:00
+Collecting protobuf!=4.21.0,!=4.21.1,!=4.21.2,!=4.21.3,!=4.21.4,!=4.21.5,<5.0.0dev,>=3.20.3
+  Downloading protobuf-4.25.9-cp37-abi3-manylinux2014_aarch64.whl (294 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 294.2/294.2 kB 38.7 MB/s eta 0:00:00
+Collecting wrapt<1.15,>=1.11.0
+  Downloading wrapt-1.14.2-cp310-cp310-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl (77 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 77.7/77.7 kB 407.9 MB/s eta 0:00:00
+Collecting typing-extensions>=3.6.6
+  Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 45.6/45.6 kB 125.0 MB/s eta 0:00:00
+Collecting six>=1.12.0
+  Downloading six-1.17.0-py2.py3-none-any.whl (11 kB)
+Collecting google-pasta>=0.1.1
+  Downloading google_pasta-0.2.0-py3-none-any.whl (57 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 57.5/57.5 kB 51.6 MB/s eta 0:00:00
+Collecting libclang>=13.0.0
+  Downloading libclang-18.1.1-py2.py3-none-manylinux2014_aarch64.whl (23.8 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 23.8/23.8 MB 21.2 MB/s eta 0:00:00
+Collecting gast!=0.5.0,!=0.5.1,!=0.5.2,>=0.2.1
+  Downloading gast-0.7.0-py3-none-any.whl (22 kB)
+Collecting tensorboard<2.16,>=2.15
+  Downloading tensorboard-2.15.2-py3-none-any.whl (5.5 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 5.5/5.5 MB 20.8 MB/s eta 0:00:00
+Collecting tensorflow-io-gcs-filesystem>=0.23.1
+  Downloading tensorflow_io_gcs_filesystem-0.37.1-cp310-cp310-manylinux_2_17_aarch64.manylinux2014_aarch64.whl (4.8 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.8/4.8 MB 32.9 MB/s eta 0:00:00
+Collecting termcolor>=1.1.0
+  Downloading termcolor-3.3.0-py3-none-any.whl (7.7 kB)
+Collecting flatbuffers>=23.5.26
+  Downloading flatbuffers-25.12.19-py2.py3-none-any.whl (26 kB)
+Requirement already satisfied: setuptools in /usr/local/lib/python3.10/site-packages (from tensorflow-cpu-aws==2.15.0->tensorflow==2.15.0->-r requirements-serving.txt (line 1)) (79.0.1)
+Collecting h5py>=2.9.0
+  Downloading h5py-3.16.0-cp310-cp310-manylinux_2_28_aarch64.whl (4.8 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.8/4.8 MB 18.0 MB/s eta 0:00:00
+Collecting grpcio<2.0,>=1.24.3
+  Downloading grpcio-1.85.1-cp310-cp310-manylinux2014_aarch64.manylinux_2_17_aarch64.whl (7.2 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 7.2/7.2 MB 28.5 MB/s eta 0:00:00
+Collecting astunparse>=1.6.0
+  Downloading astunparse-1.6.3-py2.py3-none-any.whl (12 kB)
+Collecting opt-einsum>=2.3.2
+  Downloading opt_einsum-3.4.0-py3-none-any.whl (71 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 71.9/71.9 kB 166.0 MB/s eta 0:00:00
+Collecting cloudpickle>=3.0
+  Downloading cloudpickle-3.1.2-py3-none-any.whl (22 kB)
+Requirement already satisfied: wheel<1.0,>=0.23.0 in /usr/local/lib/python3.10/site-packages (from astunparse>=1.6.0->tensorflow-cpu-aws==2.15.0->tensorflow==2.15.0->-r requirements-serving.txt (line 1)) (0.46.3)
+Collecting google-auth<3,>=1.6.3
+  Downloading google_auth-2.62.2-py3-none-any.whl (270 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 270.1/270.1 kB 34.5 MB/s eta 0:00:00
+Collecting requests<3,>=2.21.0
+  Downloading requests-2.34.2-py3-none-any.whl (73 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 73.1/73.1 kB 144.3 MB/s eta 0:00:00
+Collecting tensorboard-data-server<0.8.0,>=0.7.0
+  Downloading tensorboard_data_server-0.7.2-py3-none-any.whl (2.4 kB)
+Collecting markdown>=2.6.8
+  Downloading markdown-3.10.3-py3-none-any.whl (110 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 110.8/110.8 kB 189.4 MB/s eta 0:00:00
+Collecting google-auth-oauthlib<2,>=0.5
+  Downloading google_auth_oauthlib-1.5.0-py3-none-any.whl (20 kB)
+Collecting cryptography>=38.0.3
+  Downloading cryptography-50.0.2-cp39-abi3-manylinux_2_34_aarch64.whl (4.8 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.8/4.8 MB 31.8 MB/s eta 0:00:00
+Collecting pyasn1-modules>=0.2.1
+  Downloading pyasn1_modules-0.4.2-py3-none-any.whl (181 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 181.3/181.3 kB 210.1 MB/s eta 0:00:00
+Collecting requests-oauthlib>=0.7.0
+  Downloading requests_oauthlib-2.0.0-py2.py3-none-any.whl (24 kB)
+Collecting urllib3<3,>=1.26
+  Downloading urllib3-2.8.0-py3-none-any.whl (135 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 135.7/135.7 kB 242.3 MB/s eta 0:00:00
+Collecting charset_normalizer<4,>=2
+  Downloading charset_normalizer-3.5.2-cp310-cp310-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl (260 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 260.9/260.9 kB 32.8 MB/s eta 0:00:00
+Collecting idna<4,>=2.5
+  Downloading idna-3.20-py3-none-any.whl (69 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 69.6/69.6 kB 57.1 MB/s eta 0:00:00
+Collecting certifi>=2023.5.7
+  Downloading certifi-2026.10.23-py3-none-any.whl (135 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 135.1/135.1 kB 38.9 MB/s eta 0:00:00
+Collecting cffi>=2.0.0
+  Downloading cffi-2.1.1-cp310-cp310-manylinux2014_aarch64.manylinux_2_17_aarch64.whl (218 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 218.7/218.7 kB 36.6 MB/s eta 0:00:00
+Collecting pyasn1<0.7.0,>=0.6.1
+  Downloading pyasn1-0.6.5-py3-none-any.whl (84 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 84.8/84.8 kB 157.3 MB/s eta 0:00:00
+Collecting oauthlib>=3.0.0
+  Downloading oauthlib-4.0.1-py3-none-any.whl (161 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 161.9/161.9 kB 165.0 MB/s eta 0:00:00
+Collecting pycparser
+  Downloading pycparser-3.11-py3-none-any.whl (51 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 51.2/51.2 kB 135.7 MB/s eta 0:00:00
+Installing collected packages: libclang, flatbuffers, wrapt, urllib3, typing-extensions, threadpoolctl, termcolor, tensorflow-io-gcs-filesystem, tensorflow-estimator, tensorboard-data-server, six, pycparser, pyasn1, protobuf, opt-einsum, oauthlib, numpy, markupsafe, markdown, keras, itsdangerous, idna, gunicorn, gast, cloudpickle, click, charset_normalizer, certifi, blinker, absl-py, werkzeug, scipy, requests, pyasn1-modules, ml-dtypes, joblib, jinja2, h5py, grpcio, google-pasta, cffi, astunparse, scikit-learn, requests-oauthlib, Flask, cryptography, google-auth, google-auth-oauthlib, tensorboard, tensorflow-cpu-aws, tensorflow
+Successfully installed Flask-3.1.3 absl-py-2.5.1 astunparse-1.6.3 blinker-1.9.0 certifi-2026.10.23 cffi-2.1.1 charset_normalizer-3.5.2 click-8.5.1 cloudpickle-3.1.2 cryptography-50.0.2 flatbuffers-25.12.19 gast-0.7.0 google-auth-2.62.2 google-auth-oauthlib-1.5.0 google-pasta-0.2.0 grpcio-1.85.1 gunicorn-23.0.0 h5py-3.16.0 idna-3.20 itsdangerous-2.2.0 jinja2-3.1.6 joblib-1.6.0 keras-2.15.0 libclang-18.1.1 markdown-3.10.3 markupsafe-3.0.4 ml-dtypes-0.2.0 numpy-1.26.4 oauthlib-4.0.1 opt-einsum-3.4.0 protobuf-4.25.9 pyasn1-0.6.5 pyasn1-modules-0.4.2 pycparser-3.11 requests-2.34.2 requests-oauthlib-2.0.0 scikit-learn-1.7.2 scipy-1.15.3 six-1.17.0 tensorboard-2.15.2 tensorboard-data-server-0.7.2 tensorflow-2.15.0 tensorflow-cpu-aws-2.15.0 tensorflow-estimator-2.15.0 tensorflow-io-gcs-filesystem-0.37.1 termcolor-3.3.0 threadpoolctl-3.8.0 typing-extensions-4.16.0 urllib3-2.8.0 werkzeug-3.1.9 wrapt-1.14.2
+[91mWARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv
+[0m ---> Removed intermediate container 84f9e13847a6
+ ---> 19d8ed8083ea
+Step 6/21 : COPY src/model_training.py /app/
+ ---> 15b76c3cad17
+Step 7/21 : RUN python model_training.py
+ ---> Running in 31e89ba5f8da
+Epoch 1/200
+3/3 - 0s - loss: 1.3438 - accuracy: 0.1562 - val_loss: 1.3249 - val_accuracy: 0.1667 - 234ms/epoch - 78ms/step
+Epoch 2/200
+3/3 - 0s - loss: 1.3054 - accuracy: 0.1562 - val_loss: 1.2906 - val_accuracy: 0.1667 - 8ms/epoch - 3ms/step
+Epoch 3/200
+3/3 - 0s - loss: 1.2704 - accuracy: 0.1562 - val_loss: 1.2578 - val_accuracy: 0.1667 - 8ms/epoch - 3ms/step
+Epoch 4/200
+3/3 - 0s - loss: 1.2384 - accuracy: 0.1771 - val_loss: 1.2258 - val_accuracy: 0.1667 - 7ms/epoch - 2ms/step
+Epoch 5/200
+3/3 - 0s - loss: 1.2061 - accuracy: 0.1771 - val_loss: 1.1954 - val_accuracy: 0.2083 - 8ms/epoch - 3ms/step
+Epoch 6/200
+3/3 - 0s - loss: 1.1756 - accuracy: 0.1979 - val_loss: 1.1660 - val_accuracy: 0.2500 - 8ms/epoch - 3ms/step
+Epoch 7/200
+3/3 - 0s - loss: 1.1475 - accuracy: 0.2292 - val_loss: 1.1378 - val_accuracy: 0.2500 - 8ms/epoch - 3ms/step
+Epoch 8/200
+3/3 - 0s - loss: 1.1187 - accuracy: 0.2812 - val_loss: 1.1118 - val_accuracy: 0.2500 - 7ms/epoch - 2ms/step
+Epoch 9/200
+3/3 - 0s - loss: 1.0908 - accuracy: 0.2917 - val_loss: 1.0881 - val_accuracy: 0.2917 - 8ms/epoch - 3ms/step
+Epoch 10/200
+3/3 - 0s - loss: 1.0672 - accuracy: 0.2917 - val_loss: 1.0663 - val_accuracy: 0.3333 - 7ms/epoch - 2ms/step
+Epoch 11/200
+3/3 - 0s - loss: 1.0439 - accuracy: 0.3229 - val_loss: 1.0462 - val_accuracy: 0.3333 - 8ms/epoch - 3ms/step
+Epoch 12/200
+3/3 - 0s - loss: 1.0225 - accuracy: 0.3438 - val_loss: 1.0274 - val_accuracy: 0.3750 - 7ms/epoch - 2ms/step
+Epoch 13/200
+3/3 - 0s - loss: 1.0019 - accuracy: 0.3438 - val_loss: 1.0097 - val_accuracy: 0.4167 - 8ms/epoch - 3ms/step
+Epoch 14/200
+3/3 - 0s - loss: 0.9838 - accuracy: 0.3646 - val_loss: 0.9928 - val_accuracy: 0.4167 - 7ms/epoch - 2ms/step
+Epoch 15/200
+3/3 - 0s - loss: 0.9659 - accuracy: 0.4062 - val_loss: 0.9767 - val_accuracy: 0.3750 - 8ms/epoch - 3ms/step
+Epoch 16/200
+3/3 - 0s - loss: 0.9485 - accuracy: 0.4062 - val_loss: 0.9612 - val_accuracy: 0.3333 - 7ms/epoch - 2ms/step
+Epoch 17/200
+3/3 - 0s - loss: 0.9316 - accuracy: 0.4271 - val_loss: 0.9462 - val_accuracy: 0.4583 - 7ms/epoch - 2ms/step
+Epoch 18/200
+3/3 - 0s - loss: 0.9144 - accuracy: 0.4583 - val_loss: 0.9316 - val_accuracy: 0.4583 - 7ms/epoch - 2ms/step
+Epoch 19/200
+3/3 - 0s - loss: 0.8985 - accuracy: 0.4896 - val_loss: 0.9173 - val_accuracy: 0.5000 - 7ms/epoch - 2ms/step
+Epoch 20/200
+3/3 - 0s - loss: 0.8820 - accuracy: 0.5521 - val_loss: 0.9036 - val_accuracy: 0.5417 - 8ms/epoch - 3ms/step
+Epoch 21/200
+3/3 - 0s - loss: 0.8666 - accuracy: 0.5833 - val_loss: 0.8899 - val_accuracy: 0.5417 - 8ms/epoch - 3ms/step
+Epoch 22/200
+3/3 - 0s - loss: 0.8509 - accuracy: 0.5938 - val_loss: 0.8765 - val_accuracy: 0.5417 - 9ms/epoch - 3ms/step
+Epoch 23/200
+3/3 - 0s - loss: 0.8356 - accuracy: 0.6562 - val_loss: 0.8633 - val_accuracy: 0.5833 - 8ms/epoch - 3ms/step
+Epoch 24/200
+3/3 - 0s - loss: 0.8199 - accuracy: 0.6562 - val_loss: 0.8502 - val_accuracy: 0.5833 - 7ms/epoch - 2ms/step
+Epoch 25/200
+3/3 - 0s - loss: 0.8047 - accuracy: 0.6875 - val_loss: 0.8370 - val_accuracy: 0.5833 - 9ms/epoch - 3ms/step
+Epoch 26/200
+3/3 - 0s - loss: 0.7903 - accuracy: 0.7292 - val_loss: 0.8241 - val_accuracy: 0.5833 - 10ms/epoch - 3ms/step
+Epoch 27/200
+3/3 - 0s - loss: 0.7753 - accuracy: 0.7188 - val_loss: 0.8116 - val_accuracy: 0.6250 - 9ms/epoch - 3ms/step
+Epoch 28/200
+3/3 - 0s - loss: 0.7610 - accuracy: 0.7188 - val_loss: 0.7991 - val_accuracy: 0.6250 - 7ms/epoch - 2ms/step
+Epoch 29/200
+3/3 - 0s - loss: 0.7459 - accuracy: 0.7292 - val_loss: 0.7870 - val_accuracy: 0.6250 - 8ms/epoch - 3ms/step
+Epoch 30/200
+3/3 - 0s - loss: 0.7329 - accuracy: 0.7292 - val_loss: 0.7753 - val_accuracy: 0.6250 - 7ms/epoch - 2ms/step
+Epoch 31/200
+3/3 - 0s - loss: 0.7196 - accuracy: 0.7292 - val_loss: 0.7639 - val_accuracy: 0.6250 - 8ms/epoch - 3ms/step
+Epoch 32/200
+3/3 - 0s - loss: 0.7063 - accuracy: 0.7292 - val_loss: 0.7532 - val_accuracy: 0.6250 - 7ms/epoch - 2ms/step
+Epoch 33/200
+3/3 - 0s - loss: 0.6941 - accuracy: 0.7396 - val_loss: 0.7430 - val_accuracy: 0.6250 - 8ms/epoch - 3ms/step
+Epoch 34/200
+3/3 - 0s - loss: 0.6823 - accuracy: 0.7500 - val_loss: 0.7328 - val_accuracy: 0.6250 - 8ms/epoch - 3ms/step
+Epoch 35/200
+3/3 - 0s - loss: 0.6704 - accuracy: 0.7604 - val_loss: 0.7230 - val_accuracy: 0.6250 - 7ms/epoch - 2ms/step
+Epoch 36/200
+3/3 - 0s - loss: 0.6585 - accuracy: 0.7708 - val_loss: 0.7132 - val_accuracy: 0.6250 - 7ms/epoch - 2ms/step
+Epoch 37/200
+3/3 - 0s - loss: 0.6476 - accuracy: 0.7708 - val_loss: 0.7038 - val_accuracy: 0.6250 - 7ms/epoch - 2ms/step
+Epoch 38/200
+3/3 - 0s - loss: 0.6360 - accuracy: 0.8021 - val_loss: 0.6948 - val_accuracy: 0.6250 - 10ms/epoch - 3ms/step
+Epoch 39/200
+3/3 - 0s - loss: 0.6253 - accuracy: 0.8021 - val_loss: 0.6859 - val_accuracy: 0.6250 - 8ms/epoch - 3ms/step
+Epoch 40/200
+3/3 - 0s - loss: 0.6150 - accuracy: 0.8021 - val_loss: 0.6771 - val_accuracy: 0.6250 - 8ms/epoch - 3ms/step
+Epoch 41/200
+3/3 - 0s - loss: 0.6046 - accuracy: 0.8021 - val_loss: 0.6686 - val_accuracy: 0.6250 - 7ms/epoch - 2ms/step
+Epoch 42/200
+3/3 - 0s - loss: 0.5948 - accuracy: 0.8021 - val_loss: 0.6603 - val_accuracy: 0.6250 - 7ms/epoch - 2ms/step
+Epoch 43/200
+3/3 - 0s - loss: 0.5844 - accuracy: 0.8021 - val_loss: 0.6517 - val_accuracy: 0.6250 - 7ms/epoch - 2ms/step
+Epoch 44/200
+3/3 - 0s - loss: 0.5751 - accuracy: 0.8021 - val_loss: 0.6435 - val_accuracy: 0.6250 - 10ms/epoch - 3ms/step
+Epoch 45/200
+3/3 - 0s - loss: 0.5659 - accuracy: 0.8021 - val_loss: 0.6356 - val_accuracy: 0.6250 - 7ms/epoch - 2ms/step
+Epoch 46/200
+3/3 - 0s - loss: 0.5569 - accuracy: 0.8125 - val_loss: 0.6278 - val_accuracy: 0.6250 - 7ms/epoch - 2ms/step
+Epoch 47/200
+3/3 - 0s - loss: 0.5482 - accuracy: 0.8229 - val_loss: 0.6201 - val_accuracy: 0.6250 - 7ms/epoch - 2ms/step
+Epoch 48/200
+3/3 - 0s - loss: 0.5395 - accuracy: 0.8229 - val_loss: 0.6125 - val_accuracy: 0.6250 - 7ms/epoch - 2ms/step
+Epoch 49/200
+3/3 - 0s - loss: 0.5313 - accuracy: 0.8333 - val_loss: 0.6050 - val_accuracy: 0.6250 - 7ms/epoch - 2ms/step
+Epoch 50/200
+3/3 - 0s - loss: 0.5234 - accuracy: 0.8333 - val_loss: 0.5977 - val_accuracy: 0.6250 - 8ms/epoch - 3ms/step
+Epoch 51/200
+3/3 - 0s - loss: 0.5157 - accuracy: 0.8333 - val_loss: 0.5907 - val_accuracy: 0.6667 - 8ms/epoch - 3ms/step
+Epoch 52/200
+3/3 - 0s - loss: 0.5082 - accuracy: 0.8333 - val_loss: 0.5835 - val_accuracy: 0.6667 - 7ms/epoch - 2ms/step
+Epoch 53/200
+3/3 - 0s - loss: 0.5007 - accuracy: 0.8333 - val_loss: 0.5768 - val_accuracy: 0.6667 - 7ms/epoch - 2ms/step
+Epoch 54/200
+3/3 - 0s - loss: 0.4937 - accuracy: 0.8438 - val_loss: 0.5702 - val_accuracy: 0.6667 - 7ms/epoch - 2ms/step
+Epoch 55/200
+3/3 - 0s - loss: 0.4867 - accuracy: 0.8333 - val_loss: 0.5635 - val_accuracy: 0.6667 - 7ms/epoch - 2ms/step
+Epoch 56/200
+3/3 - 0s - loss: 0.4798 - accuracy: 0.8333 - val_loss: 0.5569 - val_accuracy: 0.6667 - 7ms/epoch - 2ms/step
+Epoch 57/200
+3/3 - 0s - loss: 0.4732 - accuracy: 0.8333 - val_loss: 0.5507 - val_accuracy: 0.6667 - 7ms/epoch - 2ms/step
+Epoch 58/200
+3/3 - 0s - loss: 0.4670 - accuracy: 0.8333 - val_loss: 0.5443 - val_accuracy: 0.7083 - 7ms/epoch - 2ms/step
+Epoch 59/200
+3/3 - 0s - loss: 0.4610 - accuracy: 0.8333 - val_loss: 0.5379 - val_accuracy: 0.7083 - 7ms/epoch - 2ms/step
+Epoch 60/200
+3/3 - 0s - loss: 0.4549 - accuracy: 0.8333 - val_loss: 0.5318 - val_accuracy: 0.7500 - 7ms/epoch - 2ms/step
+Epoch 61/200
+3/3 - 0s - loss: 0.4492 - accuracy: 0.8333 - val_loss: 0.5258 - val_accuracy: 0.7917 - 7ms/epoch - 2ms/step
+Epoch 62/200
+3/3 - 0s - loss: 0.4436 - accuracy: 0.8333 - val_loss: 0.5200 - val_accuracy: 0.7917 - 7ms/epoch - 2ms/step
+Epoch 63/200
+3/3 - 0s - loss: 0.4384 - accuracy: 0.8438 - val_loss: 0.5145 - val_accuracy: 0.7917 - 7ms/epoch - 2ms/step
+Epoch 64/200
+3/3 - 0s - loss: 0.4330 - accuracy: 0.8542 - val_loss: 0.5090 - val_accuracy: 0.7917 - 7ms/epoch - 2ms/step
+Epoch 65/200
+3/3 - 0s - loss: 0.4277 - accuracy: 0.8542 - val_loss: 0.5033 - val_accuracy: 0.7917 - 7ms/epoch - 2ms/step
+Epoch 66/200
+3/3 - 0s - loss: 0.4227 - accuracy: 0.8438 - val_loss: 0.4979 - val_accuracy: 0.7917 - 7ms/epoch - 2ms/step
+Epoch 67/200
+3/3 - 0s - loss: 0.4178 - accuracy: 0.8438 - val_loss: 0.4923 - val_accuracy: 0.7917 - 12ms/epoch - 4ms/step
+Epoch 68/200
+3/3 - 0s - loss: 0.4127 - accuracy: 0.8438 - val_loss: 0.4872 - val_accuracy: 0.7917 - 9ms/epoch - 3ms/step
+Epoch 69/200
+3/3 - 0s - loss: 0.4083 - accuracy: 0.8438 - val_loss: 0.4817 - val_accuracy: 0.7917 - 9ms/epoch - 3ms/step
+Epoch 70/200
+3/3 - 0s - loss: 0.4034 - accuracy: 0.8542 - val_loss: 0.4771 - val_accuracy: 0.7917 - 7ms/epoch - 2ms/step
+Epoch 71/200
+3/3 - 0s - loss: 0.3991 - accuracy: 0.8542 - val_loss: 0.4723 - val_accuracy: 0.7917 - 7ms/epoch - 2ms/step
+Epoch 72/200
+3/3 - 0s - loss: 0.3948 - accuracy: 0.8542 - val_loss: 0.4675 - val_accuracy: 0.7917 - 7ms/epoch - 2ms/step
+Epoch 73/200
+3/3 - 0s - loss: 0.3903 - accuracy: 0.8542 - val_loss: 0.4627 - val_accuracy: 0.7917 - 7ms/epoch - 2ms/step
+Epoch 74/200
+3/3 - 0s - loss: 0.3865 - accuracy: 0.8542 - val_loss: 0.4580 - val_accuracy: 0.7917 - 7ms/epoch - 2ms/step
+Epoch 75/200
+3/3 - 0s - loss: 0.3824 - accuracy: 0.8542 - val_loss: 0.4538 - val_accuracy: 0.7917 - 7ms/epoch - 2ms/step
+Epoch 76/200
+3/3 - 0s - loss: 0.3785 - accuracy: 0.8542 - val_loss: 0.4491 - val_accuracy: 0.7917 - 7ms/epoch - 2ms/step
+Epoch 77/200
+3/3 - 0s - loss: 0.3745 - accuracy: 0.8542 - val_loss: 0.4448 - val_accuracy: 0.7917 - 7ms/epoch - 2ms/step
+Epoch 78/200
+3/3 - 0s - loss: 0.3707 - accuracy: 0.8542 - val_loss: 0.4400 - val_accuracy: 0.7917 - 7ms/epoch - 2ms/step
+Epoch 79/200
+3/3 - 0s - loss: 0.3668 - accuracy: 0.8542 - val_loss: 0.4358 - val_accuracy: 0.7917 - 7ms/epoch - 2ms/step
+Epoch 80/200
+3/3 - 0s - loss: 0.3632 - accuracy: 0.8542 - val_loss: 0.4315 - val_accuracy: 0.7917 - 7ms/epoch - 2ms/step
+Epoch 81/200
+3/3 - 0s - loss: 0.3596 - accuracy: 0.8542 - val_loss: 0.4274 - val_accuracy: 0.7917 - 7ms/epoch - 2ms/step
+Epoch 82/200
+3/3 - 0s - loss: 0.3561 - accuracy: 0.8542 - val_loss: 0.4235 - val_accuracy: 0.7917 - 7ms/epoch - 2ms/step
+Epoch 83/200
+3/3 - 0s - loss: 0.3527 - accuracy: 0.8542 - val_loss: 0.4200 - val_accuracy: 0.7917 - 7ms/epoch - 2ms/step
+Epoch 84/200
+3/3 - 0s - loss: 0.3497 - accuracy: 0.8542 - val_loss: 0.4164 - val_accuracy: 0.7917 - 7ms/epoch - 2ms/step
+Epoch 85/200
+3/3 - 0s - loss: 0.3466 - accuracy: 0.8542 - val_loss: 0.4127 - val_accuracy: 0.7917 - 7ms/epoch - 2ms/step
+Epoch 86/200
+3/3 - 0s - loss: 0.3435 - accuracy: 0.8542 - val_loss: 0.4096 - val_accuracy: 0.7917 - 7ms/epoch - 2ms/step
+Epoch 87/200
+3/3 - 0s - loss: 0.3406 - accuracy: 0.8542 - val_loss: 0.4059 - val_accuracy: 0.7917 - 7ms/epoch - 2ms/step
+Epoch 88/200
+3/3 - 0s - loss: 0.3375 - accuracy: 0.8542 - val_loss: 0.4023 - val_accuracy: 0.7917 - 7ms/epoch - 2ms/step
+Epoch 89/200
+3/3 - 0s - loss: 0.3348 - accuracy: 0.8542 - val_loss: 0.3987 - val_accuracy: 0.7917 - 7ms/epoch - 2ms/step
+Epoch 90/200
+3/3 - 0s - loss: 0.3321 - accuracy: 0.8542 - val_loss: 0.3950 - val_accuracy: 0.8333 - 7ms/epoch - 2ms/step
+Epoch 91/200
+3/3 - 0s - loss: 0.3292 - accuracy: 0.8542 - val_loss: 0.3919 - val_accuracy: 0.8333 - 7ms/epoch - 2ms/step
+Epoch 92/200
+3/3 - 0s - loss: 0.3266 - accuracy: 0.8542 - val_loss: 0.3885 - val_accuracy: 0.8333 - 7ms/epoch - 2ms/step
+Epoch 93/200
+3/3 - 0s - loss: 0.3239 - accuracy: 0.8542 - val_loss: 0.3851 - val_accuracy: 0.8333 - 7ms/epoch - 2ms/step
+Epoch 94/200
+3/3 - 0s - loss: 0.3213 - accuracy: 0.8542 - val_loss: 0.3826 - val_accuracy: 0.8333 - 7ms/epoch - 2ms/step
+Epoch 95/200
+3/3 - 0s - loss: 0.3188 - accuracy: 0.8542 - val_loss: 0.3794 - val_accuracy: 0.8333 - 9ms/epoch - 3ms/step
+Epoch 96/200
+3/3 - 0s - loss: 0.3163 - accuracy: 0.8542 - val_loss: 0.3768 - val_accuracy: 0.8333 - 9ms/epoch - 3ms/step
+Epoch 97/200
+3/3 - 0s - loss: 0.3138 - accuracy: 0.8542 - val_loss: 0.3737 - val_accuracy: 0.8333 - 9ms/epoch - 3ms/step
+Epoch 98/200
+3/3 - 0s - loss: 0.3115 - accuracy: 0.8542 - val_loss: 0.3702 - val_accuracy: 0.8333 - 7ms/epoch - 2ms/step
+Epoch 99/200
+3/3 - 0s - loss: 0.3091 - accuracy: 0.8542 - val_loss: 0.3669 - val_accuracy: 0.8333 - 7ms/epoch - 2ms/step
+Epoch 100/200
+3/3 - 0s - loss: 0.3067 - accuracy: 0.8542 - val_loss: 0.3638 - val_accuracy: 0.8333 - 7ms/epoch - 2ms/step
+Epoch 101/200
+3/3 - 0s - loss: 0.3045 - accuracy: 0.8542 - val_loss: 0.3607 - val_accuracy: 0.8333 - 7ms/epoch - 2ms/step
+Epoch 102/200
+3/3 - 0s - loss: 0.3022 - accuracy: 0.8542 - val_loss: 0.3584 - val_accuracy: 0.8333 - 7ms/epoch - 2ms/step
+Epoch 103/200
+3/3 - 0s - loss: 0.3002 - accuracy: 0.8646 - val_loss: 0.3551 - val_accuracy: 0.8333 - 7ms/epoch - 2ms/step
+Epoch 104/200
+3/3 - 0s - loss: 0.2982 - accuracy: 0.8750 - val_loss: 0.3518 - val_accuracy: 0.8333 - 7ms/epoch - 2ms/step
+Epoch 105/200
+3/3 - 0s - loss: 0.2959 - accuracy: 0.8750 - val_loss: 0.3498 - val_accuracy: 0.8333 - 7ms/epoch - 2ms/step
+Epoch 106/200
+3/3 - 0s - loss: 0.2937 - accuracy: 0.8750 - val_loss: 0.3470 - val_accuracy: 0.8333 - 7ms/epoch - 2ms/step
+Epoch 107/200
+3/3 - 0s - loss: 0.2917 - accuracy: 0.8750 - val_loss: 0.3444 - val_accuracy: 0.8333 - 7ms/epoch - 2ms/step
+Epoch 108/200
+3/3 - 0s - loss: 0.2897 - accuracy: 0.8750 - val_loss: 0.3415 - val_accuracy: 0.8333 - 7ms/epoch - 2ms/step
+Epoch 109/200
+3/3 - 0s - loss: 0.2879 - accuracy: 0.8750 - val_loss: 0.3395 - val_accuracy: 0.8333 - 7ms/epoch - 2ms/step
+Epoch 110/200
+3/3 - 0s - loss: 0.2858 - accuracy: 0.8750 - val_loss: 0.3367 - val_accuracy: 0.8333 - 7ms/epoch - 2ms/step
+Epoch 111/200
+3/3 - 0s - loss: 0.2839 - accuracy: 0.8750 - val_loss: 0.3338 - val_accuracy: 0.8333 - 7ms/epoch - 2ms/step
+Epoch 112/200
+3/3 - 0s - loss: 0.2821 - accuracy: 0.8750 - val_loss: 0.3307 - val_accuracy: 0.8750 - 7ms/epoch - 2ms/step
+Epoch 113/200
+3/3 - 0s - loss: 0.2801 - accuracy: 0.8750 - val_loss: 0.3283 - val_accuracy: 0.8750 - 7ms/epoch - 2ms/step
+Epoch 114/200
+3/3 - 0s - loss: 0.2783 - accuracy: 0.8750 - val_loss: 0.3261 - val_accuracy: 0.8750 - 7ms/epoch - 2ms/step
+Epoch 115/200
+3/3 - 0s - loss: 0.2764 - accuracy: 0.8750 - val_loss: 0.3233 - val_accuracy: 0.8750 - 7ms/epoch - 2ms/step
+Epoch 116/200
+3/3 - 0s - loss: 0.2745 - accuracy: 0.8854 - val_loss: 0.3207 - val_accuracy: 0.8750 - 7ms/epoch - 2ms/step
+Epoch 117/200
+3/3 - 0s - loss: 0.2727 - accuracy: 0.8854 - val_loss: 0.3183 - val_accuracy: 0.8750 - 7ms/epoch - 2ms/step
+Epoch 118/200
+3/3 - 0s - loss: 0.2711 - accuracy: 0.8854 - val_loss: 0.3152 - val_accuracy: 0.8750 - 7ms/epoch - 2ms/step
+Epoch 119/200
+3/3 - 0s - loss: 0.2691 - accuracy: 0.8854 - val_loss: 0.3128 - val_accuracy: 0.8750 - 7ms/epoch - 2ms/step
+Epoch 120/200
+3/3 - 0s - loss: 0.2673 - accuracy: 0.8854 - val_loss: 0.3109 - val_accuracy: 0.8750 - 7ms/epoch - 2ms/step
+Epoch 121/200
+3/3 - 0s - loss: 0.2654 - accuracy: 0.8854 - val_loss: 0.3080 - val_accuracy: 0.8750 - 7ms/epoch - 2ms/step
+Epoch 122/200
+3/3 - 0s - loss: 0.2636 - accuracy: 0.8854 - val_loss: 0.3059 - val_accuracy: 0.8750 - 7ms/epoch - 2ms/step
+Epoch 123/200
+3/3 - 0s - loss: 0.2618 - accuracy: 0.8854 - val_loss: 0.3034 - val_accuracy: 0.8750 - 7ms/epoch - 2ms/step
+Epoch 124/200
+3/3 - 0s - loss: 0.2599 - accuracy: 0.8854 - val_loss: 0.3006 - val_accuracy: 0.8750 - 7ms/epoch - 2ms/step
+Epoch 125/200
+3/3 - 0s - loss: 0.2581 - accuracy: 0.8854 - val_loss: 0.2978 - val_accuracy: 0.8750 - 7ms/epoch - 2ms/step
+Epoch 126/200
+3/3 - 0s - loss: 0.2564 - accuracy: 0.8854 - val_loss: 0.2952 - val_accuracy: 0.8750 - 7ms/epoch - 2ms/step
+Epoch 127/200
+3/3 - 0s - loss: 0.2547 - accuracy: 0.8854 - val_loss: 0.2924 - val_accuracy: 0.9167 - 7ms/epoch - 2ms/step
+Epoch 128/200
+3/3 - 0s - loss: 0.2528 - accuracy: 0.8854 - val_loss: 0.2900 - val_accuracy: 0.9167 - 8ms/epoch - 3ms/step
+Epoch 129/200
+3/3 - 0s - loss: 0.2512 - accuracy: 0.8854 - val_loss: 0.2874 - val_accuracy: 0.9167 - 7ms/epoch - 2ms/step
+Epoch 130/200
+3/3 - 0s - loss: 0.2493 - accuracy: 0.8854 - val_loss: 0.2850 - val_accuracy: 0.9167 - 7ms/epoch - 2ms/step
+Epoch 131/200
+3/3 - 0s - loss: 0.2478 - accuracy: 0.8854 - val_loss: 0.2824 - val_accuracy: 0.9167 - 12ms/epoch - 4ms/step
+Epoch 132/200
+3/3 - 0s - loss: 0.2458 - accuracy: 0.8854 - val_loss: 0.2801 - val_accuracy: 0.9167 - 9ms/epoch - 3ms/step
+Epoch 133/200
+3/3 - 0s - loss: 0.2441 - accuracy: 0.8854 - val_loss: 0.2782 - val_accuracy: 0.9167 - 10ms/epoch - 3ms/step
+Epoch 134/200
+3/3 - 0s - loss: 0.2425 - accuracy: 0.8854 - val_loss: 0.2758 - val_accuracy: 0.9167 - 8ms/epoch - 3ms/step
+Epoch 135/200
+3/3 - 0s - loss: 0.2407 - accuracy: 0.8854 - val_loss: 0.2733 - val_accuracy: 0.9167 - 7ms/epoch - 2ms/step
+Epoch 136/200
+3/3 - 0s - loss: 0.2392 - accuracy: 0.8854 - val_loss: 0.2712 - val_accuracy: 0.9167 - 7ms/epoch - 2ms/step
+Epoch 137/200
+3/3 - 0s - loss: 0.2374 - accuracy: 0.8854 - val_loss: 0.2684 - val_accuracy: 0.9167 - 8ms/epoch - 3ms/step
+Epoch 138/200
+3/3 - 0s - loss: 0.2356 - accuracy: 0.8854 - val_loss: 0.2660 - val_accuracy: 0.9167 - 8ms/epoch - 3ms/step
+Epoch 139/200
+3/3 - 0s - loss: 0.2341 - accuracy: 0.8854 - val_loss: 0.2631 - val_accuracy: 0.9167 - 7ms/epoch - 2ms/step
+Epoch 140/200
+3/3 - 0s - loss: 0.2326 - accuracy: 0.8854 - val_loss: 0.2599 - val_accuracy: 0.9167 - 7ms/epoch - 2ms/step
+Epoch 141/200
+3/3 - 0s - loss: 0.2307 - accuracy: 0.8854 - val_loss: 0.2574 - val_accuracy: 0.9167 - 7ms/epoch - 2ms/step
+Epoch 142/200
+3/3 - 0s - loss: 0.2290 - accuracy: 0.8854 - val_loss: 0.2549 - val_accuracy: 0.9167 - 7ms/epoch - 2ms/step
+Epoch 143/200
+3/3 - 0s - loss: 0.2275 - accuracy: 0.8854 - val_loss: 0.2525 - val_accuracy: 0.9167 - 7ms/epoch - 2ms/step
+Epoch 144/200
+3/3 - 0s - loss: 0.2260 - accuracy: 0.8854 - val_loss: 0.2504 - val_accuracy: 0.9167 - 7ms/epoch - 2ms/step
+Epoch 145/200
+3/3 - 0s - loss: 0.2242 - accuracy: 0.8854 - val_loss: 0.2482 - val_accuracy: 0.9167 - 7ms/epoch - 2ms/step
+Epoch 146/200
+3/3 - 0s - loss: 0.2226 - accuracy: 0.8854 - val_loss: 0.2457 - val_accuracy: 0.9167 - 7ms/epoch - 2ms/step
+Epoch 147/200
+3/3 - 0s - loss: 0.2210 - accuracy: 0.8854 - val_loss: 0.2433 - val_accuracy: 0.9167 - 7ms/epoch - 2ms/step
+Epoch 148/200
+3/3 - 0s - loss: 0.2195 - accuracy: 0.8854 - val_loss: 0.2408 - val_accuracy: 0.9167 - 7ms/epoch - 2ms/step
+Epoch 149/200
+3/3 - 0s - loss: 0.2179 - accuracy: 0.8854 - val_loss: 0.2384 - val_accuracy: 0.9167 - 7ms/epoch - 2ms/step
+Epoch 150/200
+3/3 - 0s - loss: 0.2164 - accuracy: 0.8854 - val_loss: 0.2359 - val_accuracy: 0.9583 - 7ms/epoch - 2ms/step
+Epoch 151/200
+3/3 - 0s - loss: 0.2147 - accuracy: 0.8854 - val_loss: 0.2339 - val_accuracy: 0.9583 - 7ms/epoch - 2ms/step
+Epoch 152/200
+3/3 - 0s - loss: 0.2134 - accuracy: 0.8854 - val_loss: 0.2319 - val_accuracy: 0.9583 - 7ms/epoch - 2ms/step
+Epoch 153/200
+3/3 - 0s - loss: 0.2120 - accuracy: 0.8854 - val_loss: 0.2288 - val_accuracy: 0.9583 - 7ms/epoch - 2ms/step
+Epoch 154/200
+3/3 - 0s - loss: 0.2103 - accuracy: 0.8958 - val_loss: 0.2259 - val_accuracy: 0.9583 - 7ms/epoch - 2ms/step
+Epoch 155/200
+3/3 - 0s - loss: 0.2087 - accuracy: 0.9167 - val_loss: 0.2241 - val_accuracy: 0.9583 - 7ms/epoch - 2ms/step
+Epoch 156/200
+3/3 - 0s - loss: 0.2072 - accuracy: 0.9167 - val_loss: 0.2217 - val_accuracy: 0.9583 - 7ms/epoch - 2ms/step
+Epoch 157/200
+3/3 - 0s - loss: 0.2057 - accuracy: 0.9167 - val_loss: 0.2193 - val_accuracy: 0.9583 - 7ms/epoch - 2ms/step
+Epoch 158/200
+3/3 - 0s - loss: 0.2042 - accuracy: 0.9167 - val_loss: 0.2171 - val_accuracy: 0.9583 - 7ms/epoch - 2ms/step
+Epoch 159/200
+3/3 - 0s - loss: 0.2030 - accuracy: 0.9167 - val_loss: 0.2141 - val_accuracy: 0.9583 - 7ms/epoch - 2ms/step
+Epoch 160/200
+3/3 - 0s - loss: 0.2014 - accuracy: 0.9271 - val_loss: 0.2123 - val_accuracy: 0.9583 - 7ms/epoch - 2ms/step
+Epoch 161/200
+3/3 - 0s - loss: 0.1998 - accuracy: 0.9271 - val_loss: 0.2097 - val_accuracy: 0.9583 - 7ms/epoch - 2ms/step
+Epoch 162/200
+3/3 - 0s - loss: 0.1983 - accuracy: 0.9375 - val_loss: 0.2078 - val_accuracy: 0.9583 - 7ms/epoch - 2ms/step
+Epoch 163/200
+3/3 - 0s - loss: 0.1968 - accuracy: 0.9375 - val_loss: 0.2057 - val_accuracy: 0.9583 - 7ms/epoch - 2ms/step
+Epoch 164/200
+3/3 - 0s - loss: 0.1957 - accuracy: 0.9375 - val_loss: 0.2028 - val_accuracy: 0.9583 - 7ms/epoch - 2ms/step
+Epoch 165/200
+3/3 - 0s - loss: 0.1938 - accuracy: 0.9375 - val_loss: 0.2006 - val_accuracy: 0.9583 - 7ms/epoch - 2ms/step
+Epoch 166/200
+3/3 - 0s - loss: 0.1925 - accuracy: 0.9375 - val_loss: 0.1986 - val_accuracy: 0.9583 - 7ms/epoch - 2ms/step
+Epoch 167/200
+3/3 - 0s - loss: 0.1914 - accuracy: 0.9375 - val_loss: 0.1972 - val_accuracy: 0.9583 - 8ms/epoch - 3ms/step
+Epoch 168/200
+3/3 - 0s - loss: 0.1897 - accuracy: 0.9375 - val_loss: 0.1946 - val_accuracy: 0.9583 - 8ms/epoch - 3ms/step
+Epoch 169/200
+3/3 - 0s - loss: 0.1882 - accuracy: 0.9479 - val_loss: 0.1921 - val_accuracy: 0.9583 - 7ms/epoch - 2ms/step
+Epoch 170/200
+3/3 - 0s - loss: 0.1867 - accuracy: 0.9479 - val_loss: 0.1901 - val_accuracy: 0.9583 - 7ms/epoch - 2ms/step
+Epoch 171/200
+3/3 - 0s - loss: 0.1856 - accuracy: 0.9479 - val_loss: 0.1882 - val_accuracy: 0.9583 - 7ms/epoch - 2ms/step
+Epoch 172/200
+3/3 - 0s - loss: 0.1841 - accuracy: 0.9479 - val_loss: 0.1864 - val_accuracy: 0.9583 - 7ms/epoch - 2ms/step
+Epoch 173/200
+3/3 - 0s - loss: 0.1826 - accuracy: 0.9479 - val_loss: 0.1842 - val_accuracy: 0.9583 - 7ms/epoch - 2ms/step
+Epoch 174/200
+3/3 - 0s - loss: 0.1814 - accuracy: 0.9479 - val_loss: 0.1824 - val_accuracy: 0.9583 - 7ms/epoch - 2ms/step
+Epoch 175/200
+3/3 - 0s - loss: 0.1803 - accuracy: 0.9479 - val_loss: 0.1808 - val_accuracy: 0.9583 - 7ms/epoch - 2ms/step
+Epoch 176/200
+3/3 - 0s - loss: 0.1788 - accuracy: 0.9479 - val_loss: 0.1782 - val_accuracy: 0.9583 - 7ms/epoch - 2ms/step
+Epoch 177/200
+3/3 - 0s - loss: 0.1773 - accuracy: 0.9479 - val_loss: 0.1757 - val_accuracy: 0.9583 - 7ms/epoch - 2ms/step
+Epoch 178/200
+3/3 - 0s - loss: 0.1761 - accuracy: 0.9479 - val_loss: 0.1732 - val_accuracy: 0.9583 - 7ms/epoch - 2ms/step
+Epoch 179/200
+3/3 - 0s - loss: 0.1747 - accuracy: 0.9479 - val_loss: 0.1713 - val_accuracy: 0.9583 - 7ms/epoch - 2ms/step
+Epoch 180/200
+3/3 - 0s - loss: 0.1734 - accuracy: 0.9479 - val_loss: 0.1693 - val_accuracy: 0.9583 - 7ms/epoch - 2ms/step
+Epoch 181/200
+3/3 - 0s - loss: 0.1722 - accuracy: 0.9479 - val_loss: 0.1672 - val_accuracy: 0.9583 - 7ms/epoch - 2ms/step
+Epoch 182/200
+3/3 - 0s - loss: 0.1709 - accuracy: 0.9479 - val_loss: 0.1655 - val_accuracy: 0.9583 - 7ms/epoch - 2ms/step
+Epoch 183/200
+3/3 - 0s - loss: 0.1697 - accuracy: 0.9583 - val_loss: 0.1633 - val_accuracy: 0.9583 - 7ms/epoch - 2ms/step
+Epoch 184/200
+3/3 - 0s - loss: 0.1681 - accuracy: 0.9583 - val_loss: 0.1616 - val_accuracy: 0.9583 - 7ms/epoch - 2ms/step
+Epoch 185/200
+3/3 - 0s - loss: 0.1671 - accuracy: 0.9583 - val_loss: 0.1595 - val_accuracy: 0.9583 - 7ms/epoch - 2ms/step
+Epoch 186/200
+3/3 - 0s - loss: 0.1657 - accuracy: 0.9583 - val_loss: 0.1577 - val_accuracy: 0.9583 - 7ms/epoch - 2ms/step
+Epoch 187/200
+3/3 - 0s - loss: 0.1645 - accuracy: 0.9583 - val_loss: 0.1561 - val_accuracy: 0.9583 - 7ms/epoch - 2ms/step
+Epoch 188/200
+3/3 - 0s - loss: 0.1633 - accuracy: 0.9583 - val_loss: 0.1542 - val_accuracy: 0.9583 - 7ms/epoch - 2ms/step
+Epoch 189/200
+3/3 - 0s - loss: 0.1621 - accuracy: 0.9583 - val_loss: 0.1525 - val_accuracy: 0.9583 - 7ms/epoch - 2ms/step
+Epoch 190/200
+3/3 - 0s - loss: 0.1614 - accuracy: 0.9583 - val_loss: 0.1513 - val_accuracy: 0.9583 - 7ms/epoch - 2ms/step
+Epoch 191/200
+3/3 - 0s - loss: 0.1599 - accuracy: 0.9583 - val_loss: 0.1490 - val_accuracy: 0.9583 - 8ms/epoch - 3ms/step
+Epoch 192/200
+3/3 - 0s - loss: 0.1586 - accuracy: 0.9583 - val_loss: 0.1475 - val_accuracy: 0.9583 - 7ms/epoch - 2ms/step
+Epoch 193/200
+3/3 - 0s - loss: 0.1575 - accuracy: 0.9583 - val_loss: 0.1453 - val_accuracy: 0.9583 - 8ms/epoch - 3ms/step
+Epoch 194/200
+3/3 - 0s - loss: 0.1562 - accuracy: 0.9583 - val_loss: 0.1432 - val_accuracy: 0.9583 - 7ms/epoch - 2ms/step
+Epoch 195/200
+3/3 - 0s - loss: 0.1550 - accuracy: 0.9583 - val_loss: 0.1413 - val_accuracy: 0.9583 - 8ms/epoch - 3ms/step
+Epoch 196/200
+3/3 - 0s - loss: 0.1538 - accuracy: 0.9583 - val_loss: 0.1397 - val_accuracy: 0.9583 - 8ms/epoch - 3ms/step
+Epoch 197/200
+3/3 - 0s - loss: 0.1525 - accuracy: 0.9583 - val_loss: 0.1381 - val_accuracy: 1.0000 - 9ms/epoch - 3ms/step
+Epoch 198/200
+3/3 - 0s - loss: 0.1511 - accuracy: 0.9583 - val_loss: 0.1360 - val_accuracy: 1.0000 - 8ms/epoch - 3ms/step
+Epoch 199/200
+3/3 - 0s - loss: 0.1496 - accuracy: 0.9583 - val_loss: 0.1336 - val_accuracy: 1.0000 - 8ms/epoch - 3ms/step
+Epoch 200/200
+3/3 - 0s - loss: 0.1481 - accuracy: 0.9583 - val_loss: 0.1308 - val_accuracy: 1.0000 - 8ms/epoch - 3ms/step
+Test accuracy: 0.9333  (loss 0.1883)
+Model was trained and saved
+ ---> Removed intermediate container 31e89ba5f8da
+ ---> 941ce642f137
+Step 8/21 : FROM python:3.10-slim AS serving
+ ---> 6ff506466f8b
+Step 9/21 : ENV PIP_NO_CACHE_DIR=1     PIP_DISABLE_PIP_VERSION_CHECK=1     PYTHONUNBUFFERED=1     TF_CPP_MIN_LOG_LEVEL=2     PORT=80
+ ---> Running in 59f644047143
+ ---> Removed intermediate container 59f644047143
+ ---> 63b89bdadd6d
+Step 10/21 : WORKDIR /app
+ ---> Running in d99469e5e758
+ ---> Removed intermediate container d99469e5e758
+ ---> 3283f1d0802c
+Step 11/21 : COPY requirements-serving.txt /app/
+ ---> 7b4ec0edc942
+Step 12/21 : RUN pip install -r requirements-serving.txt
+ ---> Running in 1cd46f2695e9
+Collecting tensorflow==2.15.0
+  Downloading tensorflow-2.15.0-cp310-cp310-manylinux_2_17_aarch64.manylinux2014_aarch64.whl (2.2 kB)
+Collecting keras==2.15.0
+  Downloading keras-2.15.0-py3-none-any.whl (1.7 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.7/1.7 MB 2.7 MB/s eta 0:00:00
+Collecting numpy==1.26.4
+  Downloading numpy-1.26.4-cp310-cp310-manylinux_2_17_aarch64.manylinux2014_aarch64.whl (14.2 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 14.2/14.2 MB 23.5 MB/s eta 0:00:00
+Collecting Flask==3.1.3
+  Downloading flask-3.1.3-py3-none-any.whl (103 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 103.4/103.4 kB 172.6 MB/s eta 0:00:00
+Collecting gunicorn==23.0.0
+  Downloading gunicorn-23.0.0-py3-none-any.whl (85 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 85.0/85.0 kB 212.2 MB/s eta 0:00:00
+Collecting tensorflow-cpu-aws==2.15.0
+  Downloading tensorflow_cpu_aws-2.15.0-cp310-cp310-manylinux_2_17_aarch64.manylinux2014_aarch64.whl (211.8 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 211.8/211.8 MB 360.0 kB/s eta 0:00:00
+Collecting blinker>=1.9.0
+  Downloading blinker-1.9.0-py3-none-any.whl (8.5 kB)
+Collecting werkzeug>=3.1.0
+  Downloading werkzeug-3.1.9-py3-none-any.whl (228 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 228.7/228.7 kB 376.6 kB/s eta 0:00:00
+Collecting jinja2>=3.1.2
+  Downloading jinja2-3.1.6-py3-none-any.whl (134 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 134.9/134.9 kB 448.4 kB/s eta 0:00:00
+Collecting markupsafe>=2.1.1
+  Downloading markupsafe-3.0.4-cp310-cp310-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl (22 kB)
+Collecting click>=8.1.3
+  Downloading click-8.5.1-py3-none-any.whl (126 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 126.2/126.2 kB 296.7 kB/s eta 0:00:00
+Collecting itsdangerous>=2.2.0
+  Downloading itsdangerous-2.2.0-py3-none-any.whl (16 kB)
+Requirement already satisfied: packaging in /usr/local/lib/python3.10/site-packages (from gunicorn==23.0.0->-r requirements-serving.txt (line 5)) (26.3)
+Collecting tensorboard<2.16,>=2.15
+  Downloading tensorboard-2.15.2-py3-none-any.whl (5.5 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 5.5/5.5 MB 450.2 kB/s eta 0:00:00
+Collecting six>=1.12.0
+  Downloading six-1.17.0-py2.py3-none-any.whl (11 kB)
+Collecting libclang>=13.0.0
+  Downloading libclang-18.1.1-py2.py3-none-manylinux2014_aarch64.whl (23.8 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 23.8/23.8 MB 401.4 kB/s eta 0:00:00
+Collecting tensorflow-io-gcs-filesystem>=0.23.1
+  Downloading tensorflow_io_gcs_filesystem-0.37.1-cp310-cp310-manylinux_2_17_aarch64.manylinux2014_aarch64.whl (4.8 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.8/4.8 MB 334.2 kB/s eta 0:00:00
+Collecting absl-py>=1.0.0
+  Downloading absl_py-2.5.1-py3-none-any.whl (137 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 137.7/137.7 kB 250.8 kB/s eta 0:00:00
+Collecting wrapt<1.15,>=1.11.0
+  Downloading wrapt-1.14.2-cp310-cp310-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl (77 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 77.7/77.7 kB 373.7 kB/s eta 0:00:00
+Collecting protobuf!=4.21.0,!=4.21.1,!=4.21.2,!=4.21.3,!=4.21.4,!=4.21.5,<5.0.0dev,>=3.20.3
+  Downloading protobuf-4.25.9-cp37-abi3-manylinux2014_aarch64.whl (294 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 294.2/294.2 kB 290.9 kB/s eta 0:00:00
+Collecting termcolor>=1.1.0
+  Downloading termcolor-3.3.0-py3-none-any.whl (7.7 kB)
+Collecting astunparse>=1.6.0
+  Downloading astunparse-1.6.3-py2.py3-none-any.whl (12 kB)
+Collecting gast!=0.5.0,!=0.5.1,!=0.5.2,>=0.2.1
+  Downloading gast-0.7.0-py3-none-any.whl (22 kB)
+Collecting google-pasta>=0.1.1
+  Downloading google_pasta-0.2.0-py3-none-any.whl (57 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 57.5/57.5 kB 264.1 kB/s eta 0:00:00
+Collecting tensorflow-estimator<2.16,>=2.15.0
+  Downloading tensorflow_estimator-2.15.0-py2.py3-none-any.whl (441 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 442.0/442.0 kB 316.4 kB/s eta 0:00:00
+Collecting ml-dtypes~=0.2.0
+  Downloading ml_dtypes-0.2.0-cp310-cp310-manylinux_2_17_aarch64.manylinux2014_aarch64.whl (1.0 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.0/1.0 MB 420.9 kB/s eta 0:00:00
+Collecting h5py>=2.9.0
+  Downloading h5py-3.16.0-cp310-cp310-manylinux_2_28_aarch64.whl (4.8 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.8/4.8 MB 248.0 kB/s eta 0:00:00
+Collecting grpcio<2.0,>=1.24.3
+  Downloading grpcio-1.85.1-cp310-cp310-manylinux2014_aarch64.manylinux_2_17_aarch64.whl (7.2 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 7.2/7.2 MB 379.5 kB/s eta 0:00:00
+Requirement already satisfied: setuptools in /usr/local/lib/python3.10/site-packages (from tensorflow-cpu-aws==2.15.0->tensorflow==2.15.0->-r requirements-serving.txt (line 1)) (79.0.1)
+Collecting flatbuffers>=23.5.26
+  Downloading flatbuffers-25.12.19-py2.py3-none-any.whl (26 kB)
+Collecting opt-einsum>=2.3.2
+  Downloading opt_einsum-3.4.0-py3-none-any.whl (71 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 71.9/71.9 kB 9.4 MB/s eta 0:00:00
+Collecting typing-extensions>=3.6.6
+  Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 45.6/45.6 kB 442.0 kB/s eta 0:00:00
+Requirement already satisfied: wheel<1.0,>=0.23.0 in /usr/local/lib/python3.10/site-packages (from astunparse>=1.6.0->tensorflow-cpu-aws==2.15.0->tensorflow==2.15.0->-r requirements-serving.txt (line 1)) (0.46.3)
+Collecting requests<3,>=2.21.0
+  Downloading requests-2.34.2-py3-none-any.whl (73 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 73.1/73.1 kB 523.8 kB/s eta 0:00:00
+Collecting tensorboard-data-server<0.8.0,>=0.7.0
+  Downloading tensorboard_data_server-0.7.2-py3-none-any.whl (2.4 kB)
+Collecting google-auth-oauthlib<2,>=0.5
+  Downloading google_auth_oauthlib-1.5.0-py3-none-any.whl (20 kB)
+Collecting google-auth<3,>=1.6.3
+  Downloading google_auth-2.62.2-py3-none-any.whl (270 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 270.1/270.1 kB 392.4 kB/s eta 0:00:00
+Collecting markdown>=2.6.8
+  Downloading markdown-3.10.3-py3-none-any.whl (110 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 110.8/110.8 kB 533.3 kB/s eta 0:00:00
+Collecting cryptography>=38.0.3
+  Downloading cryptography-50.0.2-cp39-abi3-manylinux_2_34_aarch64.whl (4.8 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.8/4.8 MB 289.9 kB/s eta 0:00:00
+Collecting pyasn1-modules>=0.2.1
+  Downloading pyasn1_modules-0.4.2-py3-none-any.whl (181 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 181.3/181.3 kB 466.2 kB/s eta 0:00:00
+Collecting requests-oauthlib>=0.7.0
+  Downloading requests_oauthlib-2.0.0-py2.py3-none-any.whl (24 kB)
+Collecting charset_normalizer<4,>=2
+  Downloading charset_normalizer-3.5.2-cp310-cp310-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl (260 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 260.9/260.9 kB 436.1 kB/s eta 0:00:00
+Collecting idna<4,>=2.5
+  Downloading idna-3.20-py3-none-any.whl (69 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 69.6/69.6 kB 559.3 kB/s eta 0:00:00
+Collecting urllib3<3,>=1.26
+  Downloading urllib3-2.8.0-py3-none-any.whl (135 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 135.7/135.7 kB 365.9 kB/s eta 0:00:00
+Collecting certifi>=2023.5.7
+  Downloading certifi-2026.10.23-py3-none-any.whl (135 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 135.1/135.1 kB 448.9 kB/s eta 0:00:00
+Collecting cffi>=2.0.0
+  Downloading cffi-2.1.1-cp310-cp310-manylinux2014_aarch64.manylinux_2_17_aarch64.whl (218 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 218.7/218.7 kB 514.7 kB/s eta 0:00:00
+Collecting pyasn1<0.7.0,>=0.6.1
+  Downloading pyasn1-0.6.5-py3-none-any.whl (84 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 84.8/84.8 kB 529.9 kB/s eta 0:00:00
+Collecting oauthlib>=3.0.0
+  Downloading oauthlib-4.0.1-py3-none-any.whl (161 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 161.9/161.9 kB 583.9 kB/s eta 0:00:00
+Collecting pycparser
+  Downloading pycparser-3.11-py3-none-any.whl (51 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 51.2/51.2 kB 166.5 kB/s eta 0:00:00
+Installing collected packages: libclang, flatbuffers, wrapt, urllib3, typing-extensions, termcolor, tensorflow-io-gcs-filesystem, tensorflow-estimator, tensorboard-data-server, six, pycparser, pyasn1, protobuf, opt-einsum, oauthlib, numpy, markupsafe, markdown, keras, itsdangerous, idna, gunicorn, gast, click, charset_normalizer, certifi, blinker, absl-py, werkzeug, requests, pyasn1-modules, ml-dtypes, jinja2, h5py, grpcio, google-pasta, cffi, astunparse, requests-oauthlib, Flask, cryptography, google-auth, google-auth-oauthlib, tensorboard, tensorflow-cpu-aws, tensorflow
+Successfully installed Flask-3.1.3 absl-py-2.5.1 astunparse-1.6.3 blinker-1.9.0 certifi-2026.10.23 cffi-2.1.1 charset_normalizer-3.5.2 click-8.5.1 cryptography-50.0.2 flatbuffers-25.12.19 gast-0.7.0 google-auth-2.62.2 google-auth-oauthlib-1.5.0 google-pasta-0.2.0 grpcio-1.85.1 gunicorn-23.0.0 h5py-3.16.0 idna-3.20 itsdangerous-2.2.0 jinja2-3.1.6 keras-2.15.0 libclang-18.1.1 markdown-3.10.3 markupsafe-3.0.4 ml-dtypes-0.2.0 numpy-1.26.4 oauthlib-4.0.1 opt-einsum-3.4.0 protobuf-4.25.9 pyasn1-0.6.5 pyasn1-modules-0.4.2 pycparser-3.11 requests-2.34.2 requests-oauthlib-2.0.0 six-1.17.0 tensorboard-2.15.2 tensorboard-data-server-0.7.2 tensorflow-2.15.0 tensorflow-cpu-aws-2.15.0 tensorflow-estimator-2.15.0 tensorflow-io-gcs-filesystem-0.37.1 termcolor-3.3.0 typing-extensions-4.16.0 urllib3-2.8.0 werkzeug-3.1.9 wrapt-1.14.2
+[91mWARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv
+[0m ---> Removed intermediate container 1cd46f2695e9
+ ---> e77e397d706f
+Step 13/21 : RUN useradd --create-home --uid 1000 appuser
+ ---> Running in d67d73ac6c06
+ ---> Removed intermediate container d67d73ac6c06
+ ---> 8da7678d2bea
+Step 14/21 : COPY --from=model_training /app/my_model.keras /app/metrics.json /app/
+ ---> 9cc83ecc9fbe
+Step 15/21 : COPY src/main.py /app/
+ ---> d472128dd954
+Step 16/21 : COPY src/templates /app/templates
+ ---> 493257b65177
+Step 17/21 : COPY src/statics /app/statics
+ ---> 4f9bb57b348d
+Step 18/21 : USER appuser
+ ---> Running in 611a7ab5172c
+ ---> Removed intermediate container 611a7ab5172c
+ ---> c788fee3704d
+Step 19/21 : EXPOSE 80
+ ---> Running in 2ad0485737f0
+ ---> Removed intermediate container 2ad0485737f0
+ ---> 0d8e48985ccd
+Step 20/21 : HEALTHCHECK --interval=30s --timeout=5s --start-period=30s --retries=3     CMD python -c "import os, urllib.request; urllib.request.urlopen(f'http://localhost:{os.environ[\"PORT\"]}/health', timeout=4)"
+ ---> Running in e4dada2d5821
+ ---> Removed intermediate container e4dada2d5821
+ ---> cf11a3655409
+Step 21/21 : CMD exec gunicorn --bind 0.0.0.0:${PORT} --workers 1 --threads 4 --access-logfile - main:app
+ ---> Running in 16145f96834a
+ ---> Removed intermediate container 16145f96834a
+ ---> ef9c453d23e5
+Successfully built ef9c453d23e5
+Successfully tagged iris-app:v2
+docker build -t iris-app:v2 .  0.04s user 0.08s system 0% cpu 8:49.08 total
