@@ -1,0 +1,19 @@
+## Original Docker Lab 1 (docker build -t lab1:v1 . && docker run lab1:v1)
+$ docker run --name lab1-orig lab1:v1
+The model training was successful
+
+## Image size
+lab1:v1  2.06GB
+
+## Where did the model go?
+On the host (lab folder):
+  ReadMe.md
+  dockerfile
+  src
+Inside the stopped container only:
+  app/iris_model.pkl
+In a fresh container from the same image:
+  main.py
+  requirements.txt
+
+## Model quality: nothing is reported (no accuracy, no test-set evaluation)

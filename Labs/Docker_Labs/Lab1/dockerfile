@@ -1,14 +1,18 @@
-# Use an official Python runtime as a parent image
-FROM python:3.10
+# Use an official Python runtime as a parent image (slim = much smaller than the full image)
+FROM python:3.10-slim
 
 # Set the working directory in the container
 WORKDIR /app
 
-# Copy the model training script into the container
+# Install Scikit-Learn and joblib first, so code changes don't reinstall them
+COPY src/requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+
+# Copy the training and prediction scripts into the container
 COPY src/ .
 
-# Install Scikit-Learn and joblib
-RUN pip install -r requirements.txt
+# Where the model and metrics are saved; mount a volume here to keep them
+ENV OUTPUT_DIR=/app/output
 
 # Run the script when the container launches
 CMD ["python", "main.py"]

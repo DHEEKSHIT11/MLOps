@@ -1,0 +1,15 @@
+## Image size: original vs mine (as shown by docker images)
+lab1:v2  555MB
+lab1:v1  2.06GB
+
+## docker save (as in the ReadMe) - size of the .tar file
+lab1:v1  507 MB
+lab1:v2  115 MB
+
+## Rebuild: every step comes from the cache (pip install is not re-run)
+Step 2/7 : WORKDIR /app   -> cached
+Step 3/7 : COPY src/requirements.txt .   -> cached
+Step 4/7 : RUN pip install --no-cache-dir -r requirements.txt   -> cached
+Step 5/7 : COPY src/ .   -> cached
+Step 6/7 : ENV OUTPUT_DIR=/app/output   -> cached
+Step 7/7 : CMD ["python", "main.py"]   -> cached
